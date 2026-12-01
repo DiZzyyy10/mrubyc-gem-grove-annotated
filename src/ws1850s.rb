@@ -1,7 +1,8 @@
 class WS1850S
   ADDR = 0x28
 
-  # smt-param: i2c handle, address number
+  # @param i2c [I2C]
+  # @param address [Integer]
   def initialize(i2c, address: ADDR)
     @i2c = i2c
     @address = address
@@ -10,12 +11,12 @@ class WS1850S
     reset_chip
   end
 
-  # smt-type: value
+  # @return [String]
   def uid
     @uid.map { |b| b.to_s(16).rjust(2, '0').upcase }.join
   end
 
-  # smt-type: command
+  # @return [void]
   def reset_chip
     write_reg(0x01, 0x0F) # Reset
     sleep 0.1
@@ -26,13 +27,13 @@ class WS1850S
     stop_crypto
   end
 
-  # smt-type: hidden
+  # @api private
   def stop_crypto
     write_reg(0x08, 0x00)
     @authenticated_sector = nil # 暗号化を切ったら認証状態もリセット
   end
 
-  # smt-type: boolean
+  # @return [Boolean]
   def connected?
     stop_crypto # 新しいカードを探すときはリセット
     
@@ -66,7 +67,9 @@ class WS1850S
     res
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
+  # @param msg [String]
+  # @param block [Integer]
   def puts(msg, block: 4)
     validate_block!(block)
     return false unless authenticate(block)
@@ -88,7 +91,8 @@ class WS1850S
     true
   end
 
-  # smt-type: value
+  # @return [String, nil]
+  # @param block [Integer]
   def gets(block: 4)
     validate_block!(block)
     return nil unless authenticate(block)

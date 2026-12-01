@@ -10,7 +10,8 @@ class BMP581
 
   OSR_MAP = { x1: 0, x2: 1, x4: 2, x8: 3, x16: 4, x32: 5, x64: 6, x128: 7 }
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param options [Hash]
   def initialize(i2c, options = {})
     @i2c = i2c
     @address = options[:address] || ADDR
@@ -37,7 +38,7 @@ class BMP581
     @i2c.write(@address, [REG_ODR_CONFIG, 0x00])
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     # Forced Mode
     @i2c.write(@address, [REG_ODR_CONFIG, 0x01])
@@ -62,8 +63,8 @@ class BMP581
     true
   end
 
-  # smt-type: value
+  # @return [Float]
   def temperature; @temperature; end
-  # smt-type: value
+  # @return [Float]
   def pressure; @pressure; end
 end

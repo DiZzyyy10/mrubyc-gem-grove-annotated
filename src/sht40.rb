@@ -8,7 +8,8 @@ class SHT40
     low:    [0xe0, 0.002]
   }
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param repeatability [Symbol]
   def initialize(i2c, repeatability: :high)
     @i2c = i2c
     
@@ -21,7 +22,7 @@ class SHT40
     sleep 0.001
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     # 計測コマンド送信
     @i2c.write(ADDR, @cmd)
@@ -52,12 +53,12 @@ class SHT40
     !@temperature.nil? && !@humidity.nil?
   end
 
-  # smt-type: value
+  # @return [Float]
   def temperature
     @temperature
   end
 
-  # smt-type: value
+  # @return [Float]
   def humidity
     @humidity
   end

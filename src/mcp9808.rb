@@ -14,9 +14,11 @@ class MCP9808
     ultra:  0x03
   }
 
+  # @return [Float, nil]
   attr_reader :temperature
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param resolution [Symbol]
   def initialize(i2c, resolution: :ultra)
     @i2c = i2c
     @temperature = nil
@@ -33,12 +35,12 @@ class MCP9808
     set_resolution(resolution)
   end
 
-  # smt-type: command, boolean
+  # @return [Float, nil]
   def read
     @temperature = read_temp_c
   end
 
-  # smt-type: command
+  # @return [void]
   def wake
     conf_register = read16(REG_CONFIG)
     conf_wake = conf_register & ~REG_CONFIG_SHUTDOWN
@@ -46,7 +48,7 @@ class MCP9808
     sleep 0.26
   end
 
-  # smt-type: command
+  # @return [void]
   def shutdown
     conf_register = read16(REG_CONFIG)
     conf_shutdown = conf_register | REG_CONFIG_SHUTDOWN

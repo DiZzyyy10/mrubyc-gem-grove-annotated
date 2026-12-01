@@ -1,4 +1,5 @@
 class DPS310
+  # @return [Float]
   attr_reader :temperature, :pressure
 
   # OSR設定マップ [レジスタ値, スケール係数, 数値]
@@ -18,7 +19,8 @@ class DPS310
     x1: 0, x2: 1, x4: 2, x8: 3, x16: 4, x32: 5, x64: 6, x128: 7
   }
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param options [Hash]
   def initialize(i2c, options = {})
     @i2c  = i2c
     @addr = options[:addr] || 0x77
@@ -60,7 +62,7 @@ class DPS310
     @wait_time = (@osr_val * 1.5 / 1000.0) + 0.01
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     if @mode == :command
       # --- コマンドモード: その都度計測 ---

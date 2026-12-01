@@ -11,7 +11,8 @@ class SCD30
   CMD_SET_ALTITUDE      = [0x51, 0x02]
   CMD_SET_TEMP_OFFSET   = [0x54, 0x03]
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param options [Hash]
   def initialize(i2c, options = {})
     @i2c = i2c
     @co2, @temp, @humi = 0.0, 0.0, 0.0
@@ -19,7 +20,7 @@ class SCD30
     @initialized = false
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     unless @initialized
       setup_sensor
@@ -48,11 +49,11 @@ class SCD30
     end
   end
 
-  # smt-type: value
+  # @return [Float]
   def co2; ((@co2 * 10).to_i / 10.0); end
-  # smt-type: value
+  # @return [Float]
   def temperature; ((@temp * 10).to_i / 10.0); end
-  # smt-type: value
+  # @return [Float]
   def humidity; ((@humi * 10).to_i / 10.0); end
 
   private

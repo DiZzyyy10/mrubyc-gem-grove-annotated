@@ -9,7 +9,8 @@ class SCD41
   CMD_SET_ALTITUDE      = [0x24, 0x27]
   CMD_SET_ASC           = [0x24, 0x16]
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param options [Hash]
   def initialize(i2c, options = {})
     @i2c = i2c
     @co2, @temp, @humi = 0, 0.0, 0.0
@@ -40,7 +41,8 @@ class SCD41
   end
 
   # read 内でデータ準備を待つ
-  # smt-type: command, boolean
+  # @return [Boolean]
+  # @param timeout_count [Integer]
   def read(timeout_count = 20)
     count = 0
     until data_ready?
@@ -68,11 +70,11 @@ class SCD41
     end
   end
 
-  # smt-type: value
+  # @return [Integer]
   def co2; @co2; end
-  # smt-type: value
+  # @return [Float]
   def temperature; ((@temp * 10).to_i / 10.0); end
-  # smt-type: value
+  # @return [Float]
   def humidity; ((@humi * 10).to_i / 10.0); end
 
   private

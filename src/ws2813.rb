@@ -1,5 +1,6 @@
 class WS2813
-  # smt-param: gpio_pin number
+  # @param gpio_pin [Integer]
+  # @param led_count [Integer]
   def initialize(gpio_pin, led_count: 1)
     @led_count = led_count
     # C言語の初期化関数を呼び出し、ハンドルを取得
@@ -8,7 +9,11 @@ class WS2813
 
   # 1つ1つのLEDの色を変更するメソッド
   # indexを指定しない場合は、最初のLED（単体LEDの場合など）を対象にする
-  # smt-type: command
+  # @return [void]
+  # @param index [Integer]
+  # @param r [Integer]
+  # @param g [Integer]
+  # @param b [Integer]
   def write(index: 0, r: 0, g: 0, b: 0)
     return if index >= @led_count || @handle.nil?
     
@@ -20,7 +25,10 @@ class WS2813
   end
 
   # 全てのLEDの色をキーワード引数で一括指定するメソッド
-  # smt-type: command
+  # @return [void]
+  # @param r [Integer]
+  # @param g [Integer]
+  # @param b [Integer]
   def write_all(r: 0, g: 0, b: 0)
     return if @handle.nil?
     
@@ -33,7 +41,7 @@ class WS2813
   end
 
   # 全て消灯
-  # smt-type: command
+  # @return [void]
   def clear
     write_all(r: 0, g: 0, b: 0)
   end

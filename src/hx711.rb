@@ -1,9 +1,14 @@
 class HX711
+  # @return [Integer]
   attr_reader :size, :offset
-  # smt-param: value number
+  # @return [Float]
   attr_accessor :scale
 
-  # smt-param: dat_pin number, clk_pin number
+  # @param dat_pin [Integer]
+  # @param clk_pin [Integer]
+  # @param size [Integer]
+  # @param offset [Integer]
+  # @param scale [Float]
   def initialize(dat_pin:, clk_pin:, size: 5, offset: -141153, scale: 420.5)
     @dat = dat_pin
     @clk = clk_pin
@@ -17,7 +22,7 @@ class HX711
   end
 
   # データが準備できるまで待機して読み取る
-  # smt-type: value
+  # @return [Integer]
   def read_raw
     val = nil
     while val.nil?
@@ -28,7 +33,8 @@ class HX711
   end
 
   # ゼロ点調整
-  # smt-type: command
+  # @return [void]
+  # @param times [Integer]
   def tare(times = 10)
     sum = 0
     times.times do
@@ -39,8 +45,9 @@ class HX711
   end
 
   # キャリブレーションメソッド
-  # smt-type: command
-  # smt-param: weight_g number
+  # @return [Float]
+  # @param weight_g [Float]
+  # @param times [Integer]
   def calibrate(weight_g, times = 10)
     return 1.0 if weight_g == 0
     
@@ -56,7 +63,8 @@ class HX711
     @scale
   end
 
-  # smt-type: value
+  # @return [Float]
+  # @param times [Integer]
   def read(times = 5)
     sum = 0
     times.times { sum += read_raw }
@@ -64,10 +72,10 @@ class HX711
     (avg - @offset) / @scale
   end
   
-  # smt-type: command
-  # smt-param: scale number
+  # @return [void]
+  # @param scale [Float]
   def set_scale(scale); @scale = scale; end
-  # smt-type: value
+  # @return [Float]
   def get_scale; @scale; end
 end
 

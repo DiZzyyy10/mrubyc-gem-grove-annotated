@@ -1,4 +1,6 @@
 class MY9221
+  # @param dat_pin [Integer]
+  # @param clk_pin [Integer]
   def initialize(dat_pin: 21, clk_pin: 22)
     @d = dat_pin
     @c = clk_pin
@@ -8,12 +10,14 @@ class MY9221
     @leds = Array.new(24, 0)
   end
 
-  # smt-type: command
+  # @return [void]
   def show
     my9221_transmit(@d, @c, @leds)
   end
 
-  # smt-type: command
+  # @return [void]
+  # @param id [Integer]
+  # @param brightness [Integer]
   def on(id: 0, brightness: 40)
     if id >= 0 && id < 24
       @leds[id] = brightness
@@ -21,7 +25,7 @@ class MY9221
     end
   end
 
-  # smt-type: command
+  # @return [void]
   def clear
     i = 0
     while i < 24
@@ -30,7 +34,8 @@ class MY9221
     end
   end
 
-  # smt-type: command
+  # @return [void]
+  # @param brightness [Integer]
   def all_on(brightness: 40)
     i = 0
     while i < 24

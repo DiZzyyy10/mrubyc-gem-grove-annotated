@@ -16,9 +16,17 @@ class BMA456
   RANGE_MAP = { "g2" => 0, "g4" => 1, "g8" => 2, "g16" => 3 }
   LSB_MAP   = { "g2" => 16384.0, "g4" => 8192.0, "g8" => 4096.0, "g16" => 2048.0 }
 
-  attr_reader :accel, :accel_raw, :temperature, :sw_steps, :hw_steps, :tilt
+  # @return [Hash{:x, :y, :z => Float}] acceleration in g
+  attr_reader :accel
+  # @return [Hash{:x, :y, :z => Integer}] raw acceleration
+  attr_reader :accel_raw
+  # @return [Integer]
+  attr_reader :temperature, :sw_steps, :hw_steps
+  # @return [String]
+  attr_reader :tilt
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param range [Symbol]
   def initialize(i2c, range: :g4)
     @i2c = i2c
     @accel = { x: 0.0, y: 0.0, z: 0.0 }
@@ -50,7 +58,7 @@ class BMA456
     sleep 0.05
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     data_raw = @i2c.read(ADDR, 6, REG[:ACC_DATA])
     return false if !data_raw || data_raw.length < 6

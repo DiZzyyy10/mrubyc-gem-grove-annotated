@@ -29,18 +29,26 @@ class IMU9DOF
   AK_CNTL3 = 0x32
   
   # 各軸の生データ (符号付き16ビット整数)
+  # @return [Integer]
   attr_reader :raw_accel_x, :raw_accel_y, :raw_accel_z
+  # @return [Integer]
   attr_reader :raw_gyro_x, :raw_gyro_y, :raw_gyro_z
+  # @return [Integer]
   attr_reader :raw_magnet_x, :raw_magnet_y, :raw_magnet_z
+  # @return [Integer]
   attr_reader :raw_temperature
   # 各軸の換算値：加速度(g)、角速度(度/秒)、地磁気(µT)、温度(℃)
+  # @return [Float]
   attr_reader :accel_x, :accel_y, :accel_z
+  # @return [Float]
   attr_reader :gyro_x, :gyro_y, :gyro_z
+  # @return [Float]
   attr_reader :magnet_x, :magnet_y, :magnet_z
+  # @return [Float]
   attr_reader :temperature_c
 
   # I2Cを受け取り、保持する値と2つのセンサーを初期化する
-  # smt-param: i2c handle
+  # @param i2c [I2C]
   def initialize(i2c)
     @i2c = i2c
 
@@ -71,8 +79,8 @@ class IMU9DOF
 
   # 加速度・角速度・温度を更新する (読み取り失敗時はfalse)
   # sample_periodは旧プログラムとの互換用で、計算には使用しない。
-  # smt-type: command, boolean
-  # smt-param: sample_period number
+  # @return [Boolean]
+  # @param sample_period [Integer]
   def measure(sample_period = nil)
     return false unless read_icm20600
 
@@ -82,7 +90,7 @@ class IMU9DOF
   end
 
   # measureと同じ測定処理を行う
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     measure
   end

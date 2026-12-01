@@ -13,7 +13,8 @@ class ADXL345
     G16: 0x03
   }
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param range [Symbol]
   def initialize(i2c, range: :G2)
     @i2c = i2c
     @range_val = RANGE_SETTINGS[range] || RANGE_SETTINGS[:G2]
@@ -27,7 +28,7 @@ class ADXL345
     sleep(0.1)
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     begin
       data = @i2c.read(I2C_ADDR, 6, REG_DATA_BASE).bytes
@@ -41,15 +42,15 @@ class ADXL345
   end
 
   # 各軸の値を返す (g単位)
-  # smt-type: value
+  # @return [Float]
   def x; convert(@x_raw); end
-  # smt-type: value
+  # @return [Float]
   def y; convert(@y_raw); end
-  # smt-type: value
+  # @return [Float]
   def z; convert(@z_raw); end
 
   # 合成加速度 (x^2 + y^2 + z^2 の平方根)
-  # smt-type: value
+  # @return [Float]
   def magnitude
     vx = x
     vy = y
@@ -62,7 +63,7 @@ class ADXL345
   end
 
   # 傾斜角：ロール
-  # smt-type: value
+  # @return [Integer]
   def roll
     rad = Math.atan2(y, z)
     (rad * 180.0 / Math::PI).to_i
@@ -71,7 +72,7 @@ class ADXL345
   end
 
   # 傾斜角：ピッチ
-  # smt-type: value
+  # @return [Integer]
   def pitch
     vx = x
     vy = y

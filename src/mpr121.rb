@@ -16,9 +16,13 @@ class MPR121
     :low    => [0x1E, 0x0F]
   }
 
+  # @return [Integer]
   attr_reader :touched_mask
 
-  # smt-param: i2c handle, address number
+  # @param i2c [I2C]
+  # @param address [Integer]
+  # @param touch_level [Symbol]
+  # @param release_level [Symbol]
   def initialize(i2c, address: ADDR, touch_level: :medium, release_level: :medium)
     @i2c = i2c
     @address = address
@@ -51,7 +55,7 @@ class MPR121
     @i2c.write(@address, ELE_CFG, 0x8F)
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     # 状態の読み取りには微小な待ち時間(1ms程度)を設ける
     sleep 0.001
@@ -63,8 +67,8 @@ class MPR121
     true
   end
 
-  # smt-type: boolean
-  # smt-param: pin number
+  # @return [Boolean]
+  # @param pin [Integer]
   def touched?(pin)
     (@touched_mask & (1 << pin)) != 0
   end

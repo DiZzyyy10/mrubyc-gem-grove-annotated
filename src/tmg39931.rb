@@ -4,12 +4,18 @@ class TMG39931
     ID: 0x92, STATUS: 0x93, CDATAL: 0x94, PDATA: 0x9C
   }
 
-  attr_reader :lux, :color, :color_raw, :proximity
+  # @return [Integer]
+  attr_reader :lux, :proximity
+  # @return [Hash{:r, :g, :b => Integer}]
+  attr_reader :color
+  # @return [Hash{:r, :g, :b, :c => Integer}]
+  attr_reader :color_raw
 
   # ガンマ補正テーブル (0-15のインデックスを 0-255 の出力に変換)
   GAMMA_TABLE = [0, 48, 76, 99, 119, 136, 152, 167, 181, 194, 206, 218, 229, 239, 249, 255]
 
-  # smt-param: i2c handle
+  # @param i2c [I2C]
+  # @param address [Integer]
   def initialize(i2c, address = 0x39)
     @i2c, @address = i2c, address
     @lux, @proximity = 0, 0
@@ -28,7 +34,7 @@ class TMG39931
     sleep 0.8
   end
 
-  # smt-type: command, boolean
+  # @return [Boolean]
   def read
     # 計測完了待ち
     sleep((256 - @atime) * 0.00278 + 0.05)
