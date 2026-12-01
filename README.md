@@ -2,6 +2,13 @@
 
 GROVE 規格の周辺機器用の mruby/c クラスライブラリ．
 
+## YARD 注釈（SmT 用）
+
+`src/` のクラスには YARD 注釈を付けています．ブロックプログラミングエディタ SmT はこの注釈を読んでブロックを作ります．
+
+- 人向けの説明: [docs/yard-annotation/guide.ja.md](docs/yard-annotation/guide.ja.md)（[English](docs/yard-annotation/guide.en.md)）
+- AI に付けてもらうときのプロンプト: [docs/yard-annotation/ai-prompt.ja.md](docs/yard-annotation/ai-prompt.ja.md)（[English](docs/yard-annotation/ai-prompt.en.md)）
+
 ## 利用方法
 
 ### GPIO 
