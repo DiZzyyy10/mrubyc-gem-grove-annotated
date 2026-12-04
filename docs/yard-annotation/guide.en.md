@@ -109,4 +109,3 @@ Blocks this class gives: `HX711.new`, the value block `scale`, the command block
 - [ ] Attributes have `@return` directly above them.
 - [ ] Helpers have `@api private`.
 - [ ] No code was changed, and `ruby -c` passes.
-- [ ] No `# smt-type:` / `# smt-param:` lines (the old SmT hints; no longer needed).

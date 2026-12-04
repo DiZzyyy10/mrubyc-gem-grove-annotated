@@ -36,7 +36,7 @@ blocks to show, so follow these rules exactly.
 6. Helper methods that students should not call (low-level register reads, CRC checks,
    conversions): add `@api private` (you may still document them).
 7. Add a one-line description to each class and public method. Don't add any other tags or
-   custom comment conventions (no `# smt-type:` / `# smt-param:` lines).
+   custom comment conventions.
 
 Example:
 
