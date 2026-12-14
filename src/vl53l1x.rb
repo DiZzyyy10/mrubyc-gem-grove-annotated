@@ -15,16 +15,22 @@ class VL53L1X
     0x00,0x02,0xc7,0xff,0x9b,0x00,0x00,0x00,0x01,0x01,0x00
   ]
 
+  # @note 距離（mm）
   # @return [Integer] 距離（mm）
   attr_reader :distance
+  # @note 測定結果の番号
   # @return [Integer]
   attr_reader :range_status
+  # @note 測定の通し番号
   # @return [Integer]
   attr_reader :stream_count
+  # @note 測定距離のモード
   # @return [Symbol] :short, :medium, :long
   attr_reader :distance_mode
+  # @note 1回の測定時間（ms）
   # @return [Integer]
   attr_reader :timing_budget_ms
+  # @note 連続測定の間隔（ms）
   # @return [Integer, nil]
   attr_reader :continuous_period_ms
 
@@ -34,6 +40,7 @@ class VL53L1X
   end
 
   # continuous: nil = single-shot, 0 = back-to-back, positive = period in ms
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param timeout_ms [Integer]
   # @param continuous [Integer]
@@ -77,6 +84,7 @@ class VL53L1X
   end
 
   # VL53L0X-compatible API: true/false; distance is read via attr_reader.
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     @did_timeout = false
@@ -105,6 +113,7 @@ class VL53L1X
   end
 
   # 連続測定中は変更できない
+  # @note 測定距離のモードを選ぶ
   # @param mode [Symbol] :short, :medium, :long
   # @param reapply_timing [Boolean]
   # @return [void]
@@ -133,6 +142,7 @@ class VL53L1X
   end
 
   # 1回の測定にかける時間を設定する（連続測定中は変更できない）
+  # @note 1回の測定時間を設定する
   # @param ms [Integer] 15, 20, 33, 50, 100, 200, 500（15 と 20 は :short のみ）
   # @return [void]
   def set_timing_budget(ms)
@@ -150,6 +160,7 @@ class VL53L1X
   end
 
   # 連続測定を始める（0 は間隔なし）
+  # @note 連続測定を始める
   # @param period_ms [Integer]
   # @return [void]
   def start_continuous(period_ms = 0)
@@ -172,6 +183,7 @@ class VL53L1X
     true
   end
 
+  # @note 連続測定を止める
   # @return [void]
   def stop_continuous
     write_reg(0x0087, 0x80)
@@ -181,6 +193,7 @@ class VL53L1X
   end
 
   # 時間切れがあったかを返し、記録を消す
+  # @note 時間切れか確かめる
   # @return [Boolean]
   def timeout_occurred?
     value = @did_timeout

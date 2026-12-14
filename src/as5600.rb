@@ -7,6 +7,7 @@ class AS5600
   REG_ANGLE     = 0x0E # フィルタ・ヒステリシス適用後
   REG_MAGNITUDE = 0x1B # 磁石の強さ
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   def initialize(i2c)
     @i2c = i2c
@@ -17,6 +18,7 @@ class AS5600
   end
 
   # 計測実行
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     begin
@@ -34,6 +36,7 @@ class AS5600
   end
 
   # 角度 (0.0 〜 359.9度) を返す
+  # @note 角度（度）
   # @return [Float]
   def angle
     # 360度 / 4096ステップ
@@ -44,12 +47,14 @@ class AS5600
   end
 
   # 生のカウント値 (0 〜 4095) を返す
+  # @note 角度（生の値）
   # @return [Integer]
   def angle_raw
     @raw_value
   end
 
   # 磁石の状態を確認する
+  # @note 磁石の状態
   # @return [String]
   def magnet_status
     status = @i2c.read(I2C_ADDR, 1, REG_STATUS).bytes[0]

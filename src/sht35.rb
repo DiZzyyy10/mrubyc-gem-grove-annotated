@@ -8,6 +8,7 @@ class SHT35
     low:    [0x2c, 0x10, 0.004]
   }
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param repeatability [Symbol]
   def initialize(i2c, repeatability: :high)
@@ -29,6 +30,7 @@ class SHT35
     end
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     @i2c.write(ADDR, @cmd_msb, @cmd_lsb)
@@ -56,11 +58,13 @@ class SHT35
     !@temperature.nil? && !@humidity.nil?
   end
 
+  # @note 温度（℃）
   # @return [Float]
   def temperature
     @temperature
   end
 
+  # @note 湿度
   # @return [Float]
   def humidity
     @humidity

@@ -1,4 +1,5 @@
 class MY9221
+  # @note LEDを準備する
   # @param dat_pin [Integer]
   # @param clk_pin [Integer]
   def initialize(dat_pin: 21, clk_pin: 22)
@@ -10,11 +11,13 @@ class MY9221
     @leds = Array.new(24, 0)
   end
 
+  # @note LEDの表示を更新する
   # @return [void]
   def show
     my9221_transmit(@d, @c, @leds)
   end
 
+  # @note LEDを1つ光らせる
   # @return [void]
   # @param id [Integer]
   # @param brightness [Integer]
@@ -25,6 +28,7 @@ class MY9221
     end
   end
 
+  # @note すべての明るさを0にする
   # @return [void]
   def clear
     i = 0
@@ -34,6 +38,7 @@ class MY9221
     end
   end
 
+  # @note すべてのLEDを光らせる
   # @return [void]
   # @param brightness [Integer]
   def all_on(brightness: 40)

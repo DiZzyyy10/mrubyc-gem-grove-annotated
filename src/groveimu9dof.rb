@@ -29,25 +29,70 @@ class GroveIMU9DOF
   AK_CNTL3 = 0x32
   
   # 各軸の生データ (符号付き16ビット整数)
+  # @note X軸の加速度（生の値）
   # @return [Integer]
-  attr_reader :raw_accel_x, :raw_accel_y, :raw_accel_z
+  attr_reader :raw_accel_x
+  # @note Y軸の加速度（生の値）
   # @return [Integer]
-  attr_reader :raw_gyro_x, :raw_gyro_y, :raw_gyro_z
+  attr_reader :raw_accel_y
+  # @note Z軸の加速度（生の値）
   # @return [Integer]
-  attr_reader :raw_magnet_x, :raw_magnet_y, :raw_magnet_z
+  attr_reader :raw_accel_z
+  # @note X軸の角速度（生の値）
+  # @return [Integer]
+  attr_reader :raw_gyro_x
+  # @note Y軸の角速度（生の値）
+  # @return [Integer]
+  attr_reader :raw_gyro_y
+  # @note Z軸の角速度（生の値）
+  # @return [Integer]
+  attr_reader :raw_gyro_z
+  # @note X軸の地磁気（生の値）
+  # @return [Integer]
+  attr_reader :raw_magnet_x
+  # @note Y軸の地磁気（生の値）
+  # @return [Integer]
+  attr_reader :raw_magnet_y
+  # @note Z軸の地磁気（生の値）
+  # @return [Integer]
+  attr_reader :raw_magnet_z
+  # @note 温度（生の値）
   # @return [Integer]
   attr_reader :raw_temperature
   # 各軸の換算値：加速度(g)、角速度(度/秒)、地磁気(µT)、温度(℃)
+  # @note X軸の加速度（g）
   # @return [Float]
-  attr_reader :accel_x, :accel_y, :accel_z
+  attr_reader :accel_x
+  # @note Y軸の加速度（g）
   # @return [Float]
-  attr_reader :gyro_x, :gyro_y, :gyro_z
+  attr_reader :accel_y
+  # @note Z軸の加速度（g）
   # @return [Float]
-  attr_reader :magnet_x, :magnet_y, :magnet_z
+  attr_reader :accel_z
+  # @note X軸の角速度（度/秒）
+  # @return [Float]
+  attr_reader :gyro_x
+  # @note Y軸の角速度（度/秒）
+  # @return [Float]
+  attr_reader :gyro_y
+  # @note Z軸の角速度（度/秒）
+  # @return [Float]
+  attr_reader :gyro_z
+  # @note X軸の地磁気（µT）
+  # @return [Float]
+  attr_reader :magnet_x
+  # @note Y軸の地磁気（µT）
+  # @return [Float]
+  attr_reader :magnet_y
+  # @note Z軸の地磁気（µT）
+  # @return [Float]
+  attr_reader :magnet_z
+  # @note 温度（℃）
   # @return [Float]
   attr_reader :temperature
 
   # I2Cを受け取り、保持する値と2つのセンサーを初期化する
+  # @note センサーを準備する
   # @param i2c [I2C]
   def initialize(i2c)
     @i2c = i2c
@@ -79,6 +124,7 @@ class GroveIMU9DOF
 
   # 加速度・角速度・温度を更新する (読み取り失敗時はfalse)
   # sample_periodは旧プログラムとの互換用で、計算には使用しない。
+  # @note センサーの値を読み取る
   # @return [Boolean]
   # @param sample_period [Integer]
   def measure(sample_period = nil)
@@ -90,6 +136,7 @@ class GroveIMU9DOF
   end
 
   # measureと同じ測定処理を行う
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     measure

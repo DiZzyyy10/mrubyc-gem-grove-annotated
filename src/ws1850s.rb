@@ -1,6 +1,7 @@
 class WS1850S
   ADDR = 0x28
 
+  # @note カードリーダーを準備する
   # @param i2c [I2C]
   # @param address [Integer]
   def initialize(i2c, address: ADDR)
@@ -11,11 +12,13 @@ class WS1850S
     reset_chip
   end
 
+  # @note カードの番号
   # @return [String]
   def uid
     @uid.map { |b| b.to_s(16).rjust(2, '0').upcase }.join
   end
 
+  # @note カードリーダーをリセットする
   # @return [void]
   def reset_chip
     write_reg(0x01, 0x0F) # Reset
@@ -33,6 +36,7 @@ class WS1850S
     @authenticated_sector = nil # 暗号化を切ったら認証状態もリセット
   end
 
+  # @note カードを探す
   # @return [Boolean]
   def connected?
     stop_crypto # 新しいカードを探すときはリセット
@@ -67,6 +71,7 @@ class WS1850S
     res
   end
 
+  # @note カードに文字を書き込む
   # @return [Boolean]
   # @param msg [String]
   # @param block [Integer]
@@ -91,6 +96,7 @@ class WS1850S
     true
   end
 
+  # @note カードの文字
   # @return [String, nil]
   # @param block [Integer]
   def gets(block: 4)

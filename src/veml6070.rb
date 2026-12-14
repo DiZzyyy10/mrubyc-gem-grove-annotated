@@ -10,6 +10,7 @@ class VEML6070
     T4:   { cmd: 0x03, multiplier: 4.0 }
   }
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param it [Symbol]
   def initialize(i2c, it: :T1)
@@ -21,12 +22,14 @@ class VEML6070
     @i2c.write(ADDR_WRITE, [cmd])
   end
 
+  # @note 紫外線（生の値）
   # @return [Integer]
   def uv_raw
     @uv_raw
   end
 
   # UVインデックスを計算して返す
+  # @note 紫外線の強さ
   # @return [Float]
   def uv_index
     # 1T相当に正規化
@@ -37,11 +40,13 @@ class VEML6070
     ((idx * 100) + 0.5).to_i / 100.0
   end
 
+  # @note 紫外線の強さ
   # @return [Float]
   def uv
     uv_index
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     sleep(0.125 * @it_config[:multiplier])
@@ -58,6 +63,7 @@ class VEML6070
     end
   end
 
+  # @note 紫外線の強さの段階
   # @return [String]
   def uv_status
     idx = uv_index

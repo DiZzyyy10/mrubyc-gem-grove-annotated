@@ -14,9 +14,11 @@ class MCP9808
     ultra:  0x03
   }
 
+  # @note 温度（℃）
   # @return [Float, nil]
   attr_reader :temperature
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param resolution [Symbol]
   def initialize(i2c, resolution: :ultra)
@@ -35,11 +37,13 @@ class MCP9808
     set_resolution(resolution)
   end
 
+  # @note 今の温度（℃）
   # @return [Float, nil]
   def read
     @temperature = read_temp_c
   end
 
+  # @note センサーを起こす
   # @return [void]
   def wake
     conf_register = read16(REG_CONFIG)
@@ -48,6 +52,7 @@ class MCP9808
     sleep 0.26
   end
 
+  # @note センサーを休ませる
   # @return [void]
   def shutdown
     conf_register = read16(REG_CONFIG)

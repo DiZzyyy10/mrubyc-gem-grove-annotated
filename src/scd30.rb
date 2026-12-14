@@ -11,6 +11,7 @@ class SCD30
   CMD_SET_ALTITUDE      = [0x51, 0x02]
   CMD_SET_TEMP_OFFSET   = [0x54, 0x03]
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param options [Hash]
   def initialize(i2c, options = {})
@@ -20,6 +21,7 @@ class SCD30
     @initialized = false
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     unless @initialized
@@ -49,10 +51,13 @@ class SCD30
     end
   end
 
+  # @note CO2濃度（ppm）
   # @return [Float]
   def co2; ((@co2 * 10).to_i / 10.0); end
+  # @note 温度（℃）
   # @return [Float]
   def temperature; ((@temp * 10).to_i / 10.0); end
+  # @note 湿度
   # @return [Float]
   def humidity; ((@humi * 10).to_i / 10.0); end
 

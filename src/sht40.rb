@@ -8,6 +8,7 @@ class SHT40
     low:    [0xe0, 0.002]
   }
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param repeatability [Symbol]
   def initialize(i2c, repeatability: :high)
@@ -22,6 +23,7 @@ class SHT40
     sleep 0.001
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     # 計測コマンド送信
@@ -53,11 +55,13 @@ class SHT40
     !@temperature.nil? && !@humidity.nil?
   end
 
+  # @note 温度（℃）
   # @return [Float]
   def temperature
     @temperature
   end
 
+  # @note 湿度
   # @return [Float]
   def humidity
     @humidity

@@ -1,9 +1,15 @@
 class HX711
+  # @note はかれる重さ（kg）
   # @return [Integer]
-  attr_reader :size, :offset
+  attr_reader :size
+  # @note ゼロ点の値
+  # @return [Integer]
+  attr_reader :offset
+  # @note 倍率
   # @return [Float]
   attr_accessor :scale
 
+  # @note センサーを準備する
   # @param dat_pin [Integer]
   # @param clk_pin [Integer]
   # @param size [Integer]
@@ -22,6 +28,7 @@ class HX711
   end
 
   # データが準備できるまで待機して読み取る
+  # @note 重さ（生の値）
   # @return [Integer]
   def read_raw
     val = nil
@@ -33,6 +40,7 @@ class HX711
   end
 
   # ゼロ点調整
+  # @note 今の重さをゼロにする
   # @return [void]
   # @param times [Integer]
   def tare(times = 10)
@@ -45,6 +53,7 @@ class HX711
   end
 
   # キャリブレーションメソッド
+  # @note おもりで倍率を決める
   # @return [Float]
   # @param weight_g [Float]
   # @param times [Integer]
@@ -63,6 +72,7 @@ class HX711
     @scale
   end
 
+  # @note 重さ（g）
   # @return [Float]
   # @param times [Integer]
   def read(times = 5)
@@ -72,9 +82,11 @@ class HX711
     (avg - @offset) / @scale
   end
   
+  # @note 倍率を設定する
   # @return [void]
   # @param scale [Float]
   def set_scale(scale); @scale = scale; end
+  # @note 倍率
   # @return [Float]
   def get_scale; @scale; end
 end

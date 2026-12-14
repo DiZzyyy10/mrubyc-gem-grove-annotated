@@ -1,4 +1,5 @@
 class WS2813
+  # @note LEDを準備する
   # @param gpio_pin [Integer]
   # @param led_count [Integer]
   def initialize(gpio_pin, led_count: 1)
@@ -9,6 +10,7 @@ class WS2813
 
   # 1つ1つのLEDの色を変更するメソッド
   # indexを指定しない場合は、最初のLED（単体LEDの場合など）を対象にする
+  # @note LED1つの色を変える
   # @return [void]
   # @param index [Integer]
   # @param r [Integer]
@@ -25,6 +27,7 @@ class WS2813
   end
 
   # 全てのLEDの色をキーワード引数で一括指定するメソッド
+  # @note すべてのLEDの色を変える
   # @return [void]
   # @param r [Integer]
   # @param g [Integer]
@@ -41,6 +44,7 @@ class WS2813
   end
 
   # 全て消灯
+  # @note すべてのLEDを消す
   # @return [void]
   def clear
     write_all(r: 0, g: 0, b: 0)

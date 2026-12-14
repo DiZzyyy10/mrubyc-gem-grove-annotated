@@ -1,6 +1,10 @@
 class DPS310
+  # @note 温度（℃）
   # @return [Float]
-  attr_reader :temperature, :pressure
+  attr_reader :temperature
+  # @note 気圧（Pa）
+  # @return [Float]
+  attr_reader :pressure
 
   # OSR設定マップ [レジスタ値, スケール係数, 数値]
   OSR_MAP = {
@@ -19,6 +23,7 @@ class DPS310
     x1: 0, x2: 1, x4: 2, x8: 3, x16: 4, x32: 5, x64: 6, x128: 7
   }
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param options [Hash]
   def initialize(i2c, options = {})
@@ -62,6 +67,7 @@ class DPS310
     @wait_time = (@osr_val * 1.5 / 1000.0) + 0.01
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     if @mode == :command

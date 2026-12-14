@@ -4,16 +4,23 @@ class TMG39931
     ID: 0x92, STATUS: 0x93, CDATAL: 0x94, PDATA: 0x9C
   }
 
+  # @note 明るさ（lx）
   # @return [Integer]
-  attr_reader :lux, :proximity
+  attr_reader :lux
+  # @note 色（0〜255）
   # @return [Hash{:r, :g, :b => Integer}]
   attr_reader :color
+  # @note 色（生の値）
   # @return [Hash{:r, :g, :b, :c => Integer}]
   attr_reader :color_raw
+  # @note 近さ
+  # @return [Integer]
+  attr_reader :proximity
 
   # ガンマ補正テーブル (0-15のインデックスを 0-255 の出力に変換)
   GAMMA_TABLE = [0, 48, 76, 99, 119, 136, 152, 167, 181, 194, 206, 218, 229, 239, 249, 255]
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param address [Integer]
   def initialize(i2c, address = 0x39)
@@ -34,6 +41,7 @@ class TMG39931
     sleep 0.8
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     # 計測完了待ち

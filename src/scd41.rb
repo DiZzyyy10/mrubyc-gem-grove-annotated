@@ -9,6 +9,7 @@ class SCD41
   CMD_SET_ALTITUDE      = [0x24, 0x27]
   CMD_SET_ASC           = [0x24, 0x16]
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param options [Hash]
   def initialize(i2c, options = {})
@@ -41,6 +42,7 @@ class SCD41
   end
 
   # read 内でデータ準備を待つ
+  # @note センサーの値を読み取る
   # @return [Boolean]
   # @param timeout_count [Integer]
   def read(timeout_count = 20)
@@ -70,10 +72,13 @@ class SCD41
     end
   end
 
+  # @note CO2濃度（ppm）
   # @return [Integer]
   def co2; @co2; end
+  # @note 温度（℃）
   # @return [Float]
   def temperature; ((@temp * 10).to_i / 10.0); end
+  # @note 湿度
   # @return [Float]
   def humidity; ((@humi * 10).to_i / 10.0); end
 

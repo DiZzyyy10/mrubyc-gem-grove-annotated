@@ -9,6 +9,7 @@ class VL53L0X
   FINAL_RANGE_OVERHEAD = 550
   MIN_TIMING_BUDGET = 20_000
 
+  # @note 距離（mm）
   # @return [Integer]
   attr_reader :distance
 
@@ -22,6 +23,7 @@ class VL53L0X
     0 
   end
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param continuous [Integer]
   # @param timeout_ms [Integer]
@@ -89,6 +91,7 @@ class VL53L0X
     start_continuous(continuous) if @continuous_mode
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     val = @continuous_mode ? read_range_continuous_millimeters : read_range_single_millimeters
