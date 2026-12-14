@@ -11,6 +11,7 @@ class BMP280
 
   OSRS_MAP = { none: 0x00, x1: 0x01, x2: 0x02, x4: 0x03, x8: 0x04, x16: 0x05 }
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param options [Hash]
   def initialize(i2c, options = {})
@@ -58,6 +59,7 @@ class BMP280
     @i2c.write(@address, [REG_CONFIG, 0x00])
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     return false if @base_ctrl.nil?
@@ -95,8 +97,10 @@ class BMP280
     true
   end
 
+  # @note 温度（℃）
   # @return [Float]
   def temperature; @temperature; end
+  # @note 気圧（hPa）
   # @return [Float]
   def pressure; @pressure; end
 

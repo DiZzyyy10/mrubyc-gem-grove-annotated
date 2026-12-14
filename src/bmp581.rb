@@ -10,6 +10,7 @@ class BMP581
 
   OSR_MAP = { x1: 0, x2: 1, x4: 2, x8: 3, x16: 4, x32: 5, x64: 6, x128: 7 }
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param options [Hash]
   def initialize(i2c, options = {})
@@ -38,6 +39,7 @@ class BMP581
     @i2c.write(@address, [REG_ODR_CONFIG, 0x00])
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     # Forced Mode
@@ -63,8 +65,10 @@ class BMP581
     true
   end
 
+  # @note 温度（℃）
   # @return [Float]
   def temperature; @temperature; end
+  # @note 気圧（hPa）
   # @return [Float]
   def pressure; @pressure; end
 end

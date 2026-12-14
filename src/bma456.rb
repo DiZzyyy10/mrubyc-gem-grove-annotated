@@ -16,15 +16,26 @@ class BMA456
   RANGE_MAP = { "g2" => 0, "g4" => 1, "g8" => 2, "g16" => 3 }
   LSB_MAP   = { "g2" => 16384.0, "g4" => 8192.0, "g8" => 4096.0, "g16" => 2048.0 }
 
+  # @note 加速度（g）
   # @return [Hash{:x, :y, :z => Float}] acceleration in g
   attr_reader :accel
+  # @note 加速度（生の値）
   # @return [Hash{:x, :y, :z => Integer}] raw acceleration
   attr_reader :accel_raw
+  # @note 温度（℃）
   # @return [Integer]
-  attr_reader :temperature, :sw_steps, :hw_steps
+  attr_reader :temperature
+  # @note 歩数（プログラムで計算）
+  # @return [Integer]
+  attr_reader :sw_steps
+  # @note 歩数（センサーで計測）
+  # @return [Integer]
+  attr_reader :hw_steps
+  # @note センサーの向き
   # @return [String]
   attr_reader :tilt
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param range [Symbol]
   def initialize(i2c, range: :g4)
@@ -58,6 +69,7 @@ class BMA456
     sleep 0.05
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     data_raw = @i2c.read(ADDR, 6, REG[:ACC_DATA])

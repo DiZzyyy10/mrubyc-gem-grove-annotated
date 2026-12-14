@@ -16,9 +16,11 @@ class MPR121
     :low    => [0x1E, 0x0F]
   }
 
+  # @note すべてのタッチ状態
   # @return [Integer]
   attr_reader :touched_mask
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param address [Integer]
   # @param touch_level [Symbol]
@@ -55,6 +57,7 @@ class MPR121
     @i2c.write(@address, ELE_CFG, 0x8F)
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     # 状態の読み取りには微小な待ち時間(1ms程度)を設ける
@@ -67,6 +70,7 @@ class MPR121
     true
   end
 
+  # @note タッチ中か確かめる
   # @return [Boolean]
   # @param pin [Integer]
   def touched?(pin)

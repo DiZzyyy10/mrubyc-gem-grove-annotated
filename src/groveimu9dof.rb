@@ -4,7 +4,7 @@
 # センサーの生データを読み取り、加速度(g)、角速度(dps)、地磁気(µT)、温度(℃)へ換算する。
 # オフセット補正、角度・クォータニオンの計算、センサーフュージョンは行わない。
 
-class IMU9DOF
+class GroveIMU9DOF
   # 加速度・ジャイロと地磁気センサーのI2Cアドレス
   ICM20600_ADDR = 0x69
   AK09918_ADDR = 0x0c
@@ -29,25 +29,70 @@ class IMU9DOF
   AK_CNTL3 = 0x32
   
   # 各軸の生データ (符号付き16ビット整数)
+  # @note X軸の加速度（生の値）
   # @return [Integer]
-  attr_reader :raw_accel_x, :raw_accel_y, :raw_accel_z
+  attr_reader :raw_accel_x
+  # @note Y軸の加速度（生の値）
   # @return [Integer]
-  attr_reader :raw_gyro_x, :raw_gyro_y, :raw_gyro_z
+  attr_reader :raw_accel_y
+  # @note Z軸の加速度（生の値）
   # @return [Integer]
-  attr_reader :raw_magnet_x, :raw_magnet_y, :raw_magnet_z
+  attr_reader :raw_accel_z
+  # @note X軸の角速度（生の値）
+  # @return [Integer]
+  attr_reader :raw_gyro_x
+  # @note Y軸の角速度（生の値）
+  # @return [Integer]
+  attr_reader :raw_gyro_y
+  # @note Z軸の角速度（生の値）
+  # @return [Integer]
+  attr_reader :raw_gyro_z
+  # @note X軸の地磁気（生の値）
+  # @return [Integer]
+  attr_reader :raw_magnet_x
+  # @note Y軸の地磁気（生の値）
+  # @return [Integer]
+  attr_reader :raw_magnet_y
+  # @note Z軸の地磁気（生の値）
+  # @return [Integer]
+  attr_reader :raw_magnet_z
+  # @note 温度（生の値）
   # @return [Integer]
   attr_reader :raw_temperature
   # 各軸の換算値：加速度(g)、角速度(度/秒)、地磁気(µT)、温度(℃)
+  # @note X軸の加速度（g）
   # @return [Float]
-  attr_reader :accel_x, :accel_y, :accel_z
+  attr_reader :accel_x
+  # @note Y軸の加速度（g）
   # @return [Float]
-  attr_reader :gyro_x, :gyro_y, :gyro_z
+  attr_reader :accel_y
+  # @note Z軸の加速度（g）
   # @return [Float]
-  attr_reader :magnet_x, :magnet_y, :magnet_z
+  attr_reader :accel_z
+  # @note X軸の角速度（度/秒）
   # @return [Float]
-  attr_reader :temperature_c
+  attr_reader :gyro_x
+  # @note Y軸の角速度（度/秒）
+  # @return [Float]
+  attr_reader :gyro_y
+  # @note Z軸の角速度（度/秒）
+  # @return [Float]
+  attr_reader :gyro_z
+  # @note X軸の地磁気（µT）
+  # @return [Float]
+  attr_reader :magnet_x
+  # @note Y軸の地磁気（µT）
+  # @return [Float]
+  attr_reader :magnet_y
+  # @note Z軸の地磁気（µT）
+  # @return [Float]
+  attr_reader :magnet_z
+  # @note 温度（℃）
+  # @return [Float]
+  attr_reader :temperature
 
   # I2Cを受け取り、保持する値と2つのセンサーを初期化する
+  # @note センサーを準備する
   # @param i2c [I2C]
   def initialize(i2c)
     @i2c = i2c
@@ -62,16 +107,16 @@ class IMU9DOF
     @raw_magnet_y = 0
     @raw_magnet_z = 0
     @raw_temperature = 0
-    @accel_x_g = 0.0
-    @accel_y_g = 0.0
-    @accel_z_g = 0.0
+    @accel_x = 0.0
+    @accel_y = 0.0
+    @accel_z = 0.0
     @gyro_x = 0.0
     @gyro_y = 0.0
     @gyro_z = 0.0
     @magnet_x = 0.0
     @magnet_y = 0.0
     @magnet_z = 0.0
-    @temperature_c = 0.0
+    @temperature = 0.0
 
     configure_icm20600
     configure_ak09918
@@ -79,6 +124,7 @@ class IMU9DOF
 
   # 加速度・角速度・温度を更新する (読み取り失敗時はfalse)
   # sample_periodは旧プログラムとの互換用で、計算には使用しない。
+  # @note センサーの値を読み取る
   # @return [Boolean]
   # @param sample_period [Integer]
   def measure(sample_period = nil)
@@ -90,6 +136,7 @@ class IMU9DOF
   end
 
   # measureと同じ測定処理を行う
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     measure
@@ -154,7 +201,7 @@ class IMU9DOF
     @gyro_y = @raw_gyro_y / 131.0
     @gyro_z = @raw_gyro_z / 131.0
     # 温度(℃) = 生データ / 326.8 + 25
-    @temperature_c = @raw_temperature / 326.8 + 25.0
+    @temperature = @raw_temperature / 326.8 + 25.0
     true
   end
 
@@ -216,7 +263,7 @@ loop do
     # 地磁気 (µT単位、新しいデータがない場合は前回の値)
     puts "Magnet: X=#{imu.magnet_x}, Y=#{imu.magnet_y}, Z=#{imu.magnet_z} µT"
     # 温度 (℃)
-    puts "Temperature: #{imu.temperature_c} ℃"
+    puts "Temperature: #{imu.temperature} ℃"
   else
     puts "IMU read failed"
   end

@@ -14,11 +14,23 @@ class BME688
   # オーバーサンプリング設定マップ
   OSRS_MAP = { none: 0x00, x1: 0x01, x2: 0x02, x4: 0x03, x8: 0x04, x16: 0x05 }
 
+  # @note 温度（℃）
   # @return [Float]
-  attr_reader :temperature, :humidity, :pressure, :gas_resistance
+  attr_reader :temperature
+  # @note 湿度
+  # @return [Float]
+  attr_reader :humidity
+  # @note 気圧（hPa）
+  # @return [Float]
+  attr_reader :pressure
+  # @note ガス抵抗（Ω）
+  # @return [Float]
+  attr_reader :gas_resistance
+  # @note 空気のきれいさ
   # @return [String]
   attr_reader :gas_score
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param options [Hash]
   def initialize(i2c, options = {})
@@ -64,6 +76,7 @@ class BME688
   # @api private
   def read16(reg); b = @i2c.read(@address, 2, reg).bytes; (b[1] << 8) | b[0]; end
 
+  # @note センサーをリセットする
   # @return [void]
   def reset
     write8(REG_RESET, 0xB6)
@@ -161,6 +174,7 @@ class BME688
   end
 
   # --- 測定メイン ---
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     set_page(0)

@@ -13,6 +13,7 @@ class ADXL345
     G16: 0x03
   }
 
+  # @note センサーを準備する
   # @param i2c [I2C]
   # @param range [Symbol]
   def initialize(i2c, range: :G2)
@@ -28,6 +29,7 @@ class ADXL345
     sleep(0.1)
   end
 
+  # @note センサーの値を読み取る
   # @return [Boolean]
   def read
     begin
@@ -42,14 +44,18 @@ class ADXL345
   end
 
   # 各軸の値を返す (g単位)
+  # @note X軸の加速度（g）
   # @return [Float]
   def x; convert(@x_raw); end
+  # @note Y軸の加速度（g）
   # @return [Float]
   def y; convert(@y_raw); end
+  # @note Z軸の加速度（g）
   # @return [Float]
   def z; convert(@z_raw); end
 
   # 合成加速度 (x^2 + y^2 + z^2 の平方根)
+  # @note 加速度の大きさ（g）
   # @return [Float]
   def magnitude
     vx = x
@@ -63,6 +69,7 @@ class ADXL345
   end
 
   # 傾斜角：ロール
+  # @note ロールの傾き（度）
   # @return [Integer]
   def roll
     rad = Math.atan2(y, z)
@@ -72,6 +79,7 @@ class ADXL345
   end
 
   # 傾斜角：ピッチ
+  # @note ピッチの傾き（度）
   # @return [Integer]
   def pitch
     vx = x

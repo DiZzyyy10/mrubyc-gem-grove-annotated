@@ -1,4 +1,5 @@
 class PCF85063
+  # @note 時計を準備する
   # @param i2c [I2C]
   def initialize(i2c)
     @i2c = i2c
@@ -9,6 +10,7 @@ class PCF85063
   end
 
   # RTC からの読み込み. 戻り値は数字の配列 [年, 月, 日, 曜, 時, 分, 秒]
+  # @note 今の日時
   # @return [Array<Integer>]
   def read()
     # 0x04番地から7バイト分読み込み (秒, 分, 時, 日, 曜, 月, 年)
@@ -30,6 +32,7 @@ class PCF85063
   end
 
   # RTC への書き込み．引数は数字の配列 [年, 月, 日, 曜, 時, 分, 秒]
+  # @note 日時を設定する
   # @return [void]
   # @param idate [Array<Integer>]
   def write(idate)
@@ -45,30 +48,42 @@ class PCF85063
     sleep 0.1
   end
 
+  # @note 今の日時
   # @return [Array<Integer>]
   def datetime; read(); end
 
+  # @note 日付の文字列
   # @return [String]
   def str_date();     sprintf("%02d-%02d-%02d", @time[0].to_i, @time[1].to_i, @time[2].to_i); end
+  # @note 時刻の文字列
   # @return [String]
   def str_time();     sprintf("%02d:%02d:%02d", @time[4].to_i, @time[5].to_i, @time[6].to_i); end
+  # @note 日時の文字列
   # @return [String]
   def str_datetime(); sprintf("20%02d%02d%02d%02d%02d%02d", @time[0].to_i, @time[1].to_i, @time[2].to_i, @time[4].to_i, @time[5].to_i, @time[6].to_i); end
 
+  # @note 年（西暦）
   # @return [Integer]
   def year()  ; @time[0].to_i + 2000 ; end
+  # @note 年（下2けた）
   # @return [Integer]
   def year2() ; @time[0].to_i ; end
+  # @note 月
   # @return [Integer]
   def mon()   ; @time[1].to_i ; end
+  # @note 日
   # @return [Integer]
   def mday()  ; @time[2].to_i ; end
+  # @note 曜日の番号
   # @return [Integer]
   def wday()  ; @time[3].to_i ; end
+  # @note 時
   # @return [Integer]
   def hour()  ; @time[4].to_i ; end
+  # @note 分
   # @return [Integer]
   def min()   ; @time[5].to_i ; end
+  # @note 秒
   # @return [Integer]
   def sec()   ; @time[6].to_i ; end
 end

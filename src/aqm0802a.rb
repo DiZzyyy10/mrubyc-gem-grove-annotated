@@ -1,5 +1,6 @@
 class AQM0802A
   
+  # @note 画面を準備する
   # @param i2c [I2C]
   def initialize(i2c)
     @i2c = i2c
@@ -18,20 +19,35 @@ class AQM0802A
     end
   end
 
+  # @note 画面を消す
   # @return [void]
   def clear
     lcd_write(0x00, [0x01])
   end
 
+  # @note 表示する行を選ぶ
   # @return [void]
   # @param line [Integer]
   def cursor(line: 1)
     lcd_write(0x00, [0x80 + (0x40 * (line - 1))])
   end
 
+  # @note 文字を表示する
   # @return [void]
   # @param s [String]
   def print(s)
+    a = Array.new
+    str = s.to_s
+    str.length.times do |n|
+      a.push(str[n].ord)
+    end
+    lcd_write(0x40, a)
+  end
+
+  # @note 文字を表示する
+  # @return [void]
+  # @param s [String]
+  def puts(s)
     a = Array.new
     str = s.to_s
     str.length.times do |n|
