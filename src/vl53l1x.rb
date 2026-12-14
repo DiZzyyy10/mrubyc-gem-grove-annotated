@@ -15,14 +15,30 @@ class VL53L1X
     0x00,0x02,0xc7,0xff,0x9b,0x00,0x00,0x00,0x01,0x01,0x00
   ]
 
-  attr_reader :distance, :range_status, :stream_count,
-              :distance_mode, :timing_budget_ms, :continuous_period_ms
+  # @return [Integer] 距離（mm）
+  attr_reader :distance
+  # @return [Integer]
+  attr_reader :range_status
+  # @return [Integer]
+  attr_reader :stream_count
+  # @return [Symbol] :short, :medium, :long
+  attr_reader :distance_mode
+  # @return [Integer]
+  attr_reader :timing_budget_ms
+  # @return [Integer, nil]
+  attr_reader :continuous_period_ms
 
+  # @api private
   def millis
     0
   end
 
   # continuous: nil = single-shot, 0 = back-to-back, positive = period in ms
+  # @param i2c [I2C]
+  # @param timeout_ms [Integer]
+  # @param continuous [Integer]
+  # @param distance_mode [Symbol] :short, :medium, :long
+  # @param timing_budget_ms [Integer] 15, 20, 33, 50, 100, 200, 500
   def initialize(i2c, timeout_ms: 500, continuous: nil,
                  distance_mode: LONG, timing_budget_ms: 50)
     @i2c = i2c
@@ -61,6 +77,7 @@ class VL53L1X
   end
 
   # VL53L0X-compatible API: true/false; distance is read via attr_reader.
+  # @return [Boolean]
   def read
     @did_timeout = false
 
@@ -87,6 +104,10 @@ class VL53L1X
     end
   end
 
+  # 連続測定中は変更できない
+  # @param mode [Symbol] :short, :medium, :long
+  # @param reapply_timing [Boolean]
+  # @return [void]
   def set_distance_mode(mode, reapply_timing = true)
     return false if @continuous_mode
     mode = normalize_mode(mode)
@@ -111,6 +132,9 @@ class VL53L1X
     true
   end
 
+  # 1回の測定にかける時間を設定する（連続測定中は変更できない）
+  # @param ms [Integer] 15, 20, 33, 50, 100, 200, 500（15 と 20 は :short のみ）
+  # @return [void]
   def set_timing_budget(ms)
     return false if @continuous_mode
     ms = ms.to_i
@@ -125,6 +149,9 @@ class VL53L1X
     true
   end
 
+  # 連続測定を始める（0 は間隔なし）
+  # @param period_ms [Integer]
+  # @return [void]
   def start_continuous(period_ms = 0)
     return false if @continuous_mode
     period_ms = period_ms.to_i
@@ -145,6 +172,7 @@ class VL53L1X
     true
   end
 
+  # @return [void]
   def stop_continuous
     write_reg(0x0087, 0x80)
     @continuous_mode = false
@@ -152,34 +180,42 @@ class VL53L1X
     true
   end
 
+  # 時間切れがあったかを返し、記録を消す
+  # @return [Boolean]
   def timeout_occurred?
     value = @did_timeout
     @did_timeout = false
     value
   end
 
+  # @api private
   def read_reg(reg)
     @i2c.read(@address, 1, (reg >> 8) & 0xff, reg & 0xff).bytes[0]
   end
 
+  # @api private
   def read_reg_16bit(reg)
     data = @i2c.read(@address, 2, (reg >> 8) & 0xff, reg & 0xff).bytes
     (data[0] << 8) | data[1]
   end
 
+  # @api private
   def read_multi(reg, count)
     @i2c.read(@address, count, (reg >> 8) & 0xff, reg & 0xff).bytes
   end
 
+  # @api private
   def write_reg(reg, value)
     @i2c.write(@address, [(reg >> 8) & 0xff, reg & 0xff, value & 0xff])
   end
 
+  # @api private
   def write_reg_16bit(reg, value)
     @i2c.write(@address, [(reg >> 8) & 0xff, reg & 0xff,
                           (value >> 8) & 0xff, value & 0xff])
   end
 
+  # @api private
   def write_reg_32bit(reg, value)
     @i2c.write(@address, [(reg >> 8) & 0xff, reg & 0xff,
                           (value >> 24) & 0xff, (value >> 16) & 0xff,

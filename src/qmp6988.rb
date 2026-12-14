@@ -30,6 +30,8 @@ class QMP6988
   MODE_FORCED = 0x01
   MODE_NORMAL = 0x03
 
+  # @param i2c [I2C]
+  # @param options [Hash] address, osr_t, osr_p, filter
   def initialize(i2c, options = {})
     @i2c = i2c
     @addr = nil
@@ -152,6 +154,7 @@ class QMP6988
     @addr = nil
   end
 
+  # @return [Boolean]
   def read
     return false if @addr.nil?
 
@@ -249,14 +252,19 @@ class QMP6988
     false
   end
 
+  # @return [Float] 温度（℃）
   def temperature
     @temperature
   end
 
+  # @return [Float] 気圧（Pa）
   def pressure
     @pressure
   end
 
+  # 気圧から高度を計算する
+  # @param sea_level_pressure [Float] 海面の気圧（Pa）
+  # @return [Float] 高度（m）
   def altitude(sea_level_pressure = 101_325.0)
     return 0.0 if @pressure <= 0.0
 
@@ -264,6 +272,8 @@ class QMP6988
       (1.0 - (@pressure / sea_level_pressure) ** 0.190294957)
   end
 
+  # 使用中のI2Cアドレス（センサーが見つからないときは nil）
+  # @return [Integer, nil]
   def address
     @addr
   end

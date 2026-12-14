@@ -30,6 +30,8 @@ class BH1750FVI
   # 工場出荷時のMeasurement Time設定
   DEFAULT_MTREG = 69
 
+  # @param i2c [I2C]
+  # @param options [Hash] address, mode, mtreg
   def initialize(i2c, options = {})
     @i2c = i2c
 
@@ -96,6 +98,7 @@ class BH1750FVI
   #
   # 成功時: true
   # 失敗時: false
+  # @return [Boolean]
   def read
     return false unless @initialized
 
@@ -156,31 +159,37 @@ class BH1750FVI
   end
 
   # 照度をluxで返す
+  # @return [Float]
   def lux
     @lux
   end
 
   # lightでも同じ値を返せるようにする
+  # @return [Float]
   def light
     @lux
   end
 
   # 使用中のI2Cアドレス
+  # @return [Integer]
   def address
     @addr
   end
 
   # 使用中の測定モード
+  # @return [Symbol]
   def mode
     @mode
   end
 
   # 使用中のMeasurement Time値
+  # @return [Integer]
   def mtreg
     @mtreg
   end
 
   # センサーをPower Down状態にする
+  # @return [void]
   def power_down
     result = write_command(POWER_DOWN)
 
@@ -192,6 +201,7 @@ class BH1750FVI
   end
 
   # センサーを再起動する
+  # @return [void]
   def power_on
     unless write_command(POWER_ON)
       return false

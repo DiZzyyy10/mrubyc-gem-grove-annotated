@@ -40,6 +40,8 @@ class AQM0802A
     lcd_write(0x40, a)
   end
 
+  # @return [void]
+  # @param s [String]
   def puts(s)
     a = Array.new
     str = s.to_s
